@@ -150,6 +150,130 @@ export type Database = {
         }
         Relationships: []
       }
+      precificador_calculos: {
+        Row: {
+          calculo: NonNullable<Json>
+          created_at: string
+          created_by: string | null
+          custo: number
+          id: string
+          nome: string
+          preco_direto: number
+          produto_ref: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          calculo: NonNullable<Json>
+          created_at?: string
+          created_by?: string | null
+          custo?: number
+          id?: string
+          nome: string
+          preco_direto?: number
+          produto_ref?: string | null
+          updated_at?: string
+        }
+        Update: {
+          calculo?: NonNullable<Json>
+          created_at?: string
+          created_by?: string | null
+          custo?: number
+          id?: string
+          nome?: string
+          preco_direto?: number
+          produto_ref?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "precificador_calculos_produto_ref_fkey"
+            columns: ["produto_ref"]
+            isOneToOne: false
+            referencedRelation: "precificador_calculos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      precificador_config: {
+        Row: {
+          id: string
+          settings: NonNullable<Json>
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          settings?: NonNullable<Json>
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          id?: string
+          settings?: NonNullable<Json>
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
+      precificador_vendas: {
+        Row: {
+          calculo_id: string | null
+          canal: string
+          created_at: string
+          created_by: string | null
+          custo_unitario: number
+          id: string
+          lucro: number
+          nome: string
+          observacao: string | null
+          preco_unitario: number
+          quantidade: number
+          total: number
+          vendido_em: string
+        }
+        ComputedFields: never
+        Insert: {
+          calculo_id?: string | null
+          canal: string
+          created_at?: string
+          created_by?: string | null
+          custo_unitario?: number
+          id?: string
+          lucro?: number
+          nome: string
+          observacao?: string | null
+          preco_unitario: number
+          quantidade: number
+          total?: number
+          vendido_em?: string
+        }
+        Update: {
+          calculo_id?: string | null
+          canal?: string
+          created_at?: string
+          created_by?: string | null
+          custo_unitario?: number
+          id?: string
+          lucro?: number
+          nome?: string
+          observacao?: string | null
+          preco_unitario?: number
+          quantidade?: number
+          total?: number
+          vendido_em?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "precificador_vendas_calculo_id_fkey"
+            columns: ["calculo_id"]
+            isOneToOne: false
+            referencedRelation: "precificador_calculos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       produtos: {
         Row: {
           ativo: boolean
