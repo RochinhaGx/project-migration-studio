@@ -22,6 +22,7 @@ export type Database = {
           oculto: boolean
           ordem: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -42,17 +43,18 @@ export type Database = {
         Row: {
           key: string
           updated_at: string
-          valor: Json
+          valor: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
-          valor?: Json
+          valor?: NonNullable<Json>
         }
         Update: {
           key?: string
           updated_at?: string
-          valor?: Json
+          valor?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -64,7 +66,7 @@ export type Database = {
           entrega: Json | null
           frete: number
           id: string
-          itens: Json
+          itens: NonNullable<Json>
           metodo_pagamento: string
           mp_payment_id: string | null
           owner_id: string | null
@@ -73,6 +75,7 @@ export type Database = {
           stripe_session_id: string | null
           total: number
         }
+        ComputedFields: never
         Insert: {
           codigo?: string
           created_at?: string
@@ -80,7 +83,7 @@ export type Database = {
           entrega?: Json | null
           frete?: number
           id?: string
-          itens?: Json
+          itens?: NonNullable<Json>
           metodo_pagamento?: string
           mp_payment_id?: string | null
           owner_id?: string | null
@@ -96,7 +99,7 @@ export type Database = {
           entrega?: Json | null
           frete?: number
           id?: string
-          itens?: Json
+          itens?: NonNullable<Json>
           metodo_pagamento?: string
           mp_payment_id?: string | null
           owner_id?: string | null
@@ -120,6 +123,7 @@ export type Database = {
           nome: string
           owner_id: string | null
         }
+        ComputedFields: never
         Insert: {
           arquivo?: string | null
           contato: string
@@ -150,58 +154,59 @@ export type Database = {
         Row: {
           ativo: boolean
           categoria: string
-          cores: Json
+          cores: NonNullable<Json>
           created_at: string
           descricao: string
           destaque: boolean
-          especificacoes: Json
+          especificacoes: NonNullable<Json>
           id: string
           imagens: string[]
           materiais: string[]
           modelo_3d: string | null
           nome: string
-          personalizacao: Json
+          personalizacao: NonNullable<Json>
           preco: number
-          producao: Json
-          variacoes: Json
+          producao: NonNullable<Json>
+          variacoes: NonNullable<Json>
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           categoria?: string
-          cores?: Json
+          cores?: NonNullable<Json>
           created_at?: string
           descricao?: string
           destaque?: boolean
-          especificacoes?: Json
+          especificacoes?: NonNullable<Json>
           id?: string
           imagens?: string[]
           materiais?: string[]
           modelo_3d?: string | null
           nome: string
-          personalizacao?: Json
+          personalizacao?: NonNullable<Json>
           preco?: number
-          producao?: Json
-          variacoes?: Json
+          producao?: NonNullable<Json>
+          variacoes?: NonNullable<Json>
           video_url?: string | null
         }
         Update: {
           ativo?: boolean
           categoria?: string
-          cores?: Json
+          cores?: NonNullable<Json>
           created_at?: string
           descricao?: string
           destaque?: boolean
-          especificacoes?: Json
+          especificacoes?: NonNullable<Json>
           id?: string
           imagens?: string[]
           materiais?: string[]
           modelo_3d?: string | null
           nome?: string
-          personalizacao?: Json
+          personalizacao?: NonNullable<Json>
           preco?: number
-          producao?: Json
-          variacoes?: Json
+          producao?: NonNullable<Json>
+          variacoes?: NonNullable<Json>
           video_url?: string | null
         }
         Relationships: []
@@ -211,19 +216,20 @@ export type Database = {
           avatar_url: string | null
           display_name: string
           id: string
-          preferences: Json
+          preferences: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           display_name?: string
           id: string
-          preferences?: Json
+          preferences?: NonNullable<Json>
         }
         Update: {
           avatar_url?: string | null
           display_name?: string
           id?: string
-          preferences?: Json
+          preferences?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -232,6 +238,7 @@ export type Database = {
           key: string
           last_submission: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           last_submission?: string
@@ -248,6 +255,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
